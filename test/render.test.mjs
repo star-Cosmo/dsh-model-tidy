@@ -84,8 +84,8 @@ function setup({ initial = {}, failCatalog = false } = {}) {
     configForms: { get: () => form, whileServed: (_ns, fn) => fn() },
     slots: { inject: (_n, fn) => fn(), register: (d, c) => { mounted = { d, c }; return () => {} } },
     remote: {
-      session: {
-        modelCatalog: async () => {
+      models: {
+        catalog: async () => {
           if (failCatalog) return { ok: false, error: { code: 'X', message: 'boom' } }
           const hidden = new Set((stored.hidden ?? []).map(h => `${h.provider}\u0000${h.model}`))
           return {

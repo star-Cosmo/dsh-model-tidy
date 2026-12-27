@@ -125,7 +125,7 @@ function setup({ scrollable = true } = {}) {
     configForms: { get: () => form, whileServed: (_n, fn) => fn() },
     slots: { inject: (_n, fn) => fn(), register: (d, c) => { mounted = { d, c }; return () => {} } },
     remote: {
-      session: { modelCatalog: async () => ({ ok: true, value: { groups: CATALOGUE } }) },
+      models: { catalog: async () => ({ ok: true, value: { groups: CATALOGUE } }) },
       $on: () => () => {},
     },
   }
