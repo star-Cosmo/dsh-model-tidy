@@ -88,8 +88,8 @@ function mount({ initial = {} } = {}) {
     configForms: { get: () => form, whileServed: (_ns, fn) => fn() },
     slots: { inject: (_n, fn) => fn(), register: (d, c) => { mounted = { d, c }; return () => {} } },
     remote: {
-      session: {
-        modelCatalog: async () => {
+      models: {
+        catalog: async () => {
           // The host filters by the hidden list — this is the behaviour that
           // removed the hidden row from the catalogue in the first place.
           const hidden = new Set((stored.hidden ?? []).map(h => `${h.provider}\u0000${h.model}`))

@@ -153,8 +153,8 @@ export function makeCtx({ groups, formValue = {} } = {}) {
       },
     },
     remote: {
-      session: {
-        modelCatalog: async () => ({ ok: true, value: { groups } }),
+      models: {
+        catalog: async () => ({ ok: true, value: { groups } }),
       },
       $on: (event, handler) => {
         registered.listeners.push({ event, handler })

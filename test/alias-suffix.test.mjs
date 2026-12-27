@@ -86,7 +86,7 @@ function mount() {
       // The catalogue the browser half reads. It is NOT filtered by renames —
       // only by the hidden list — which is why the suffix must be captured from
       // it before the rename lands.
-      session: { modelCatalog: async () => ({ ok: true, value: { groups: CATALOGUE.map(g => ({ ...g, models: g.models.map(m => ({ ...m })) })) } }) },
+      models: { catalog: async () => ({ ok: true, value: { groups: CATALOGUE.map(g => ({ ...g, models: g.models.map(m => ({ ...m })) })) } }) },
       $on: () => () => {},
     },
   }

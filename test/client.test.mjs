@@ -101,8 +101,8 @@ function mount({ initial = {} } = {}) {
     configForms: { get: () => form, whileServed: (_ns, fn) => fn() },
     slots: { inject: (_n, fn) => fn(), register: (d, c) => { mounted = { d, c }; return () => {} } },
     remote: {
-      session: {
-        modelCatalog: async () => {
+      models: {
+        catalog: async () => {
           reads += 1
           // The host filters the catalogue by the hidden list, exactly as this
           // plugin's own host half does.
